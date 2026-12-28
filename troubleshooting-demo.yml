@@ -1,0 +1,19 @@
+---
+- name: Demonstrate task failure handling
+  hosts: local
+  tasks:
+    - name: Handle a failed health check
+      block:
+        - name: Simulate a failed health check
+          ansible.builtin.command:
+            cmd: /usr/bin/false
+
+      rescue:
+        - name: Report that troubleshooting is needed
+          ansible.builtin.debug:
+            msg: "Health check failed. Hold this host and investigate."
+
+      always:
+        - name: Report that cleanup ran
+          ansible.builtin.debug:
+            msg: "The always section ran."

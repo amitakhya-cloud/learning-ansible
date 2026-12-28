@@ -1,0 +1,11 @@
+# Keep live host addresses and local key paths out of Git.
+inventory.ini
+
+# Never commit private SSH keys or Vault password files.
+*.pem
+*.key
+.vault_pass
+vault-password-file
+
+# Ansible retry files are generated during runs.
+*.retry

@@ -1,0 +1,36 @@
+---
+- name: Practice variables, registered results, and error handling
+  hosts: local
+  vars:
+    lesson_value: "value from the play"
+
+  tasks:
+    - name: Show the current variable value
+      ansible.builtin.debug:
+        msg: "lesson_value is {{ lesson_value }}"
+
+    - name: Run a harmless command and save its result
+      ansible.builtin.command:
+        cmd: /usr/bin/true
+      register: probe_result
+      changed_when: false
+
+    - name: Show the saved command result
+      ansible.builtin.debug:
+        msg: "The command return code was {{ probe_result.rc }}"
+
+    - name: Demonstrate failure handling
+      block:
+        - name: Cause a controlled practice failure
+          ansible.builtin.fail:
+            msg: "Intentional practice failure"
+
+      rescue:
+        - name: Handle the practice failure
+          ansible.builtin.debug:
+            msg: "rescue ran because the block failed"
+
+      always:
+        - name: Run the final practice task
+          ansible.builtin.debug:
+            msg: "always runs after the block, whether it succeeds or fails"

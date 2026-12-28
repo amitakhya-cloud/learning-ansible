@@ -1,0 +1,9 @@
+# Copy this to inventory.ini and replace the placeholders for your lab.
+[local]
+localhost ansible_connection=local
+
+[web]
+ec2-ubuntu ansible_host=UBUNTU_PUBLIC_IP ansible_user=ubuntu ansible_ssh_private_key_file=PATH_TO_PRIVATE_KEY
+
+[app]
+ec2-al2 ansible_host=AL2_PUBLIC_IP ansible_user=ec2-user ansible_ssh_private_key_file=PATH_TO_PRIVATE_KEY

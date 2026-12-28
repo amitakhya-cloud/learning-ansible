@@ -1,0 +1,9 @@
+server {
+    listen 80;
+    server_name _;
+
+    location / {
+        default_type text/plain;
+        return 200 "Managed by Ansible on {{ inventory_hostname }} ({{ ansible_facts['distribution'] }})\n";
+    }
+}

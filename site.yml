@@ -1,0 +1,35 @@
+---
+- name: Prepare the local practice setup
+  hosts: local
+  roles:
+    - practice_setup
+  vars_files:
+    - vars/demo_vault.yml
+  tasks:
+    - name: Report the operating system
+      ansible.builtin.debug:
+        msg: "This machine runs {{ ansible_facts['distribution'] }}"
+      when: ansible_facts['distribution'] == "Ubuntu"
+
+    - name: List the topics we have practised
+      ansible.builtin.debug:
+        msg: "Topic: {{ item }}"
+      loop:
+        - inventory
+        - ad hoc commands
+        - playbooks
+        - variables and facts
+      tags:
+        - topics
+
+    - name: Verify the vault is loaded
+      ansible.builtin.assert:
+        that:
+          - demo_password is defined
+        success_msg: "Vault data loaded successfully"
+      tags:
+        - vault
+
+    - name: Show the selected practice directory
+      ansible.builtin.debug:
+        msg: "lab_dir is {{ lab_dir }}"

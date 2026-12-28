@@ -1,0 +1,4 @@
+---
+- name: Report file change
+  ansible.builtin.debug:
+    msg: "The practice file changed, the handler ran."

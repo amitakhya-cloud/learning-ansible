@@ -1,0 +1,13 @@
+---
+- name: Ensure the practice directory exists
+  ansible.builtin.file:
+    path: "{{ lab_dir }}"
+    state: directory
+    mode: '0755'
+
+- name: Write a practice file from the role template
+  ansible.builtin.template:
+    src: message.txt.j2
+    dest: "{{ lab_dir }}/hello.txt"
+    mode: '0644'
+  notify: Report file change
