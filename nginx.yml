@@ -1,20 +1,24 @@
 ---
+# Configure both inventory groups. The colon combines web and app into one target pattern.
 - name: Install and configure Nginx
   hosts: web:app
+  # Package and /etc/nginx tasks require administrator privileges.
   become: true
 
   tasks:
-
+    # Ubuntu's package index can go stale; refresh it before installing packages.
     - name: Refresh Ubuntu package cache
       ansible.builtin.apt:
         update_cache: true
       when: ansible_facts['distribution'] == "Ubuntu"
 
+    # package selects the host's package manager (APT on Ubuntu, YUM on Amazon Linux 2).
     - name: Install Nginx
       ansible.builtin.package:
         name: nginx
         state: present
 
+    # Ubuntu's stock site can otherwise take precedence over the site below.
     - name: Remove Ubuntu's default site
       ansible.builtin.file:
         path: /etc/nginx/sites-enabled/default
@@ -22,6 +26,7 @@
       when: ansible_facts['distribution'] == "Ubuntu"
       notify: Reload Nginx
 
+    # template renders host-specific values before installing the config on each host.
     - name: Install the Nginx site configuration
       ansible.builtin.template:
         src: nginx-site.conf.j2
@@ -29,8 +34,10 @@
         owner: root
         group: root
         mode: '0644'
+      # Reload only when the template task reports a change.
       notify: Reload Nginx
 
+    # started keeps the service running now; enabled starts it at boot.
     - name: Ensure Nginx is running and enabled
       ansible.builtin.service:
         name: nginx
@@ -38,6 +45,7 @@
         enabled: true
 
   handlers:
+    # Handlers run after tasks and only when notified by a changed task.
     - name: Reload Nginx
       ansible.builtin.service:
         name: nginx

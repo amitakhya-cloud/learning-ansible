@@ -1,9 +1,11 @@
+{# Ansible renders this Jinja template into an Nginx server block on each target host. #}
 server {
     listen 80;
     server_name _;
 
     location / {
         default_type text/plain;
+        # Host-specific text makes it easy to confirm which server answered a request.
         return 200 "Managed by Ansible on {{ inventory_hostname }} ({{ ansible_facts['distribution'] }})\n";
     }
 }

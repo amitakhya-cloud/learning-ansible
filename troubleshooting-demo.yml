@@ -1,19 +1,23 @@
 ---
+# Local-only demonstration: /usr/bin/false simulates a failed health check without changing the host.
 - name: Demonstrate task failure handling
   hosts: local
   tasks:
     - name: Handle a failed health check
+      # block groups related tasks; a failure in it sends execution to rescue.
       block:
         - name: Simulate a failed health check
           ansible.builtin.command:
             cmd: /usr/bin/false
 
       rescue:
+        # The message describes the intent; this demo does not actually drain a host.
         - name: Report that troubleshooting is needed
           ansible.builtin.debug:
             msg: "Health check failed. Hold this host and investigate."
 
       always:
+        # Always runs after the block, whether the check succeeded or failed.
         - name: Report that cleanup ran
           ansible.builtin.debug:
             msg: "The always section ran."

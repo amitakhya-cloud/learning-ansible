@@ -1,16 +1,21 @@
 ---
+# This play is for the local learning group; it exercises the practice_setup role and core features.
 - name: Prepare the local practice setup
   hosts: local
+  # Calling the role loads its conventional defaults, tasks, handlers, and templates.
   roles:
     - practice_setup
+  # This file is encrypted with Ansible Vault; supply its password at runtime.
   vars_files:
     - vars/demo_vault.yml
   tasks:
+    # Facts are collected automatically; this task runs only on Ubuntu.
     - name: Report the operating system
       ansible.builtin.debug:
         msg: "This machine runs {{ ansible_facts['distribution'] }}"
       when: ansible_facts['distribution'] == "Ubuntu"
 
+    # Ansible repeats this task once for each item; item is the current value.
     - name: List the topics we have practised
       ansible.builtin.debug:
         msg: "Topic: {{ item }}"
@@ -22,6 +27,7 @@
       tags:
         - topics
 
+    # assert confirms the decrypted Vault variable exists without displaying its value.
     - name: Verify the vault is loaded
       ansible.builtin.assert:
         that:
@@ -30,6 +36,7 @@
       tags:
         - vault
 
+    # lab_dir comes from the role default unless another higher-precedence value overrides it.
     - name: Show the selected practice directory
       ansible.builtin.debug:
         msg: "lab_dir is {{ lab_dir }}"

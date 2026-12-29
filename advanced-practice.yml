@@ -1,24 +1,31 @@
 ---
+# These are safe localhost examples for variable precedence, register, and failure handling.
 - name: Practice variables, registered results, and error handling
   hosts: local
   vars:
+    # A command-line extra var (-e) can override this play-level value.
     lesson_value: "value from the play"
 
   tasks:
+    # debug displays a value; it does not change the host.
     - name: Show the current variable value
       ansible.builtin.debug:
         msg: "lesson_value is {{ lesson_value }}"
 
+    # /usr/bin/true succeeds. register saves its result for later tasks.
     - name: Run a harmless command and save its result
       ansible.builtin.command:
         cmd: /usr/bin/true
       register: probe_result
+      # This read-only command should not count as a system change.
       changed_when: false
 
+    # The registered result includes rc (return code); zero means success.
     - name: Show the saved command result
       ansible.builtin.debug:
         msg: "The command return code was {{ probe_result.rc }}"
 
+    # fail deliberately creates a controlled task failure; it does not alter files or services.
     - name: Demonstrate failure handling
       block:
         - name: Cause a controlled practice failure
@@ -26,11 +33,13 @@
             msg: "Intentional practice failure"
 
       rescue:
+        # rescue runs because a task in block failed; success here handles that failure.
         - name: Handle the practice failure
           ansible.builtin.debug:
             msg: "rescue ran because the block failed"
 
       always:
+        # always runs after the block/rescue path, whether the block succeeded or failed.
         - name: Run the final practice task
           ansible.builtin.debug:
             msg: "always runs after the block, whether it succeeds or fails"

@@ -1,13 +1,16 @@
 ---
+# A role's tasks/main.yml is its conventional task entry point.
 - name: Ensure the practice directory exists
   ansible.builtin.file:
     path: "{{ lab_dir }}"
     state: directory
     mode: '0755'
 
+# template resolves this source under the role's templates/ directory.
 - name: Write a practice file from the role template
   ansible.builtin.template:
     src: message.txt.j2
     dest: "{{ lab_dir }}/hello.txt"
     mode: '0644'
+  # The handler runs only when this task reports changed.
   notify: Report file change

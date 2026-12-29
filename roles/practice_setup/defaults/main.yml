@@ -1,2 +1,3 @@
 ---
+# Role defaults are low-precedence starting values and can be overridden by play vars or -e.
 lab_dir: /tmp/ansible-lab-demo

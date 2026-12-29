@@ -1,4 +1,6 @@
 ---
+# The role task notifies this handler only when its template changes.
+# This debug task is a learning stand-in; a real handler might reload a service.
 - name: Report file change
   ansible.builtin.debug:
     msg: "The practice file changed, the handler ran."
